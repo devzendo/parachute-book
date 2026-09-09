@@ -296,7 +296,7 @@ Should you wish to submit changes or pull requests to any of the Parachute proje
 
 \vspace{5mm}
 
-\textbf{I will not accept AI-generated slop in contributions}.
+\textbf{I will not accept LLM-generated 'slop' in contributions}. Small changes, assisted by LLM, strenuously reviewed by humans, will be considered.
 
 \vfill
 
@@ -474,6 +474,12 @@ Releases of parachute may be found in the \smallcaps{releases} area of the \smal
 \section{Languages}
 \subsection{Macro Assembler}
 \subsection{Small-C Compiler}
+
+Rough notes to be added into something better. later:
+
+Always parenthesise &, |, ^ against any comparison operator, (a & b) == c rather than a & b == c — since Small-C won't warn you and its precedence table matches standard C (== binds tighter than &)
+
+
 \subsection{Small-C Assembler}
 \subsection{eForth}
 
