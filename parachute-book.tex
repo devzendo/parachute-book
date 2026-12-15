@@ -123,7 +123,7 @@ under the License.\index{license}
 
 \vspace{5mm}
 
-\par\textit{Parachute 0.0.2, June 2026}
+\par\textit{Parachute 0.0.2, December 2026}
 \end{fullwidth}
 
 
@@ -159,7 +159,7 @@ FRS, FREng.\\
 \pagebreak
 \part{Preface}
 \section{About this book}
-    \newthought{Parachute is...} an open, simple and useful personal computing stack — built around the Inmos Transputer (in emulation).\footnote{Hold on. I want to set some expectations here - although I've been working on this for many years, off and on, this system is currently still \textit{a beginning}.} \\
+    \newthought{Parachute is...} an open, simple and hopefully useful personal computing stack — built around the Inmos Transputer (in emulation).\footnote{To set expectations, although I've been working on this for many years, off and on, this system is currently still \textit{a beginning; a work in progress}.} \\
 \vspace{5mm}
 \vspace{5mm}
         
@@ -185,7 +185,7 @@ Those who yearn for a return to simple, distraction-free devices, that won't bec
 
 Developers and tinkerers who remember when personal computing felt like a frontier — or those who wish they'd been there.
 
-Those wanting to explore true parallel processing, with a language designed to work with it.
+Those wanting to explore true parallel processing, with a language designed to work with it.\footnote{We don't yet ship an \texttt{occam} compiler; a later release will address this.}
 
 People who want to understand their tools - all the way down.
 
@@ -234,7 +234,7 @@ You do not need real Transputer hardware. These appear occasionally on auction s
 
 \vspace{5mm}
 
-It's not viable to build a new, popular system from hardware that's difficult to source, and that isn't currently manufactured.\footnote{ The last chips that came from the Transputer architecture, the ST Microelectronics STi5100, ceased in 2016 as ST exited the set-top-box market. https://www.cpushack.com/2016/02/03/the-end-of-the-omega/ } Supply chain breakdowns during the COVID pandemic convinced me of the need to get Parachute running on highly available hardware. By making the emulator portable and cross-platform, I hope it can run on whatever system you have at hand. I chose the Raspberry Pi Pico specifically because it is widely available in a variety of implementations from many vendors, and is inexpensive. Clusters of original Transputers might have been prohibitively expensive for hobbyists back in the day - but clusters of Pi Picos are not.
+It's not viable to build a new, hopefully popular system from hardware that's difficult to source, and that isn't currently manufactured.\footnote{ The last chips that came from the Transputer architecture, the ST Microelectronics STi5100, ceased in 2016 as ST exited the set-top-box market. https://www.cpushack.com/2016/02/03/the-end-of-the-omega/ } Supply chain breakdowns during the COVID pandemic convinced me of the need to get Parachute running on highly available hardware. By making the emulator portable and cross-platform, I hope it can run on whatever system you have at hand. I chose the Raspberry Pi Pico specifically because it is widely available in a variety of implementations from many vendors, and is inexpensive. Clusters of original Transputers might have been prohibitively expensive for hobbyists back in the day - but clusters of Pi Picos are not. In later releases, I'll provide emulators for other common, inexpensive hardware.
 
 % TODO work on this - treads on the install requirements section. First person?
 
@@ -276,7 +276,7 @@ I welcome contributions from humans via pull requests on all aspects of the syst
 
 \vspace{5mm}
 
-I use Claude.ai occasionally for \textit{small-scale} assistance with code and prose; for advice, and as a more focused search/analysis tool. \textit{All} its output is vetted thoroughly by me: I am \textit{highly alert} to its potential for hallucination and its propensity to confabulate and mislead. 
+I use Claude.ai occasionally for \textit{small-scale} assistance with code and prose; and as a more focused search/analysis tool. \textit{All} its output is vetted thoroughly by me: I am alert to its potential for hallucination and its propensity to confabulate and mislead. 
 
 \vspace{5mm}
 
@@ -284,7 +284,7 @@ I gratefully acknowledge the work of others that was stolen without consent in t
 
 \vspace{5mm}
 
-The largest use of Claude.ai in this project has been the translation of the text output, commentary and variables of the Small-C compiler and assembler\footnote{Written by Óscar Toledo Gutiérrez.} from Spanish to English. The translation makes sense to me, as someone familiar with compiler internals, and the binary output has been tested with both language versions, and is identical. 
+The largest use of Claude.ai in this project has been the translation of the text output, commentary and variables of the assembler\footnote{Written by Óscar Toledo Gutiérrez.} from Spanish to English. The translation makes sense to me, as someone familiar with compiler internals, and the binary output has been tested with both language versions, and is identical. I have also used Claude.ai for assistance with a couple of C++ 'undefined behaviour' bugs and general language explanation.
 
 \vspace{5mm}
 
@@ -292,11 +292,14 @@ However, I am moving away from use of Large Language Models / GenAI. Although th
 
 \vspace{5mm}
 
-Should you wish to submit changes or pull requests to any of the Parachute projects, I \textit{strongly prefer} Test-Driven Development, as distinct from writing tests after the code. Some parts (e.g. the IServer) were written after I adopted TDD, and are mostly test-driven; some parts (e.g. the Emulator core) predate this. When changing the older code, I prefer to get it under test first, then continue using TDD. (e.g. the asynchronous link subsystem.)
+Should you wish to submit changes or pull requests to any of the Parachute projects, I \textit{strongly prefer} Test-Driven Development, as distinct from writing tests after the code. Some parts (e.g. the IServer) were written after I adopted TDD, and are mostly test-driven; some parts (e.g. the Emulator core) predate this (although there are now
+	some tests for the scheduler and its interactions with links). When changing the older
+	code, I prefer to get it under test first, then continue using TDD. (e.g. the
+	asynchronous link subsystem.)
 
 \vspace{5mm}
 
-\textbf{I will not accept LLM-generated 'slop' in contributions}. Small changes, assisted by LLM, strenuously reviewed by humans, will be considered.
+\textbf{I will not accept LLM-generated mass 'slop' in contributions}. Small changes, assisted by LLM, strenuously reviewed by humans, will be considered.
 
 \vfill
 
@@ -350,15 +353,15 @@ A quirk of the Transputer is that the address space used \textit{signed addresse
 
 % scheduler
 \subsection{Scheduler}
-The Transputer also contained a microcoded scheduler with two levels of priority. This permitted multitasking without the need for a full operating system.
+The Transputer also contained a microcoded scheduler with two levels of priority. This permitted multitasking without the need for a full operating system.\footnote{Version 0.0.2 of the emulator contains a rewritten scheduler, which has been aided by TDD. Due to time constraints, only a single low-priority process is supported. This will be improved in a future release.}
 
 % links
 \subsection{Links}
-Multiple Transputers could be connected together by use of several \textit{links} \index{links}, numbered from zero to three - each link was a two-wire bidirectional serial connection that could be attached to another Transputer to form a network for fast inter-processor communications. Programs and data could be sent over this network to distribute the processing. The T800 could achieve 1.47 Mbytes/second at 20Mbps.\footnote{In the Parachute emulator, hosted on Raspberry Pi Pico, link speed is currently very slow - it's more of a proof of concept, as it does not currently use the Pico's PIO subsystem. A later release will improve this, raising the data rate significantly.} 
+Multiple Transputers could be connected together by use of several \textit{links}\index{links}, numbered from zero to three - each link was a two-wire bidirectional serial connection that could be attached to another Transputer to form a network for fast inter-processor communications. Programs and data could be sent over this network to distribute the processing. The T800 could achieve 1.47 Mbytes/second at 20Mbps.\footnote{In the Parachute emulator, hosted on Raspberry Pi Pico, link speed is currently very slow - it's more of a proof of concept, as it does not currently use the Pico's PIO subsystem. A later release will improve this, raising the data rate significantly.} 
 
 Typically, several Transputers would be used as parallel controllers in an embedded system, connected together by these links. One link would be used to connect the network of Transputers to a host computer, using a \index{link adapter} \textit{link adapter} chip.  There is no intention to be electrically compatible with real Transputers, either via links, or any other interfacing. The Parachute emulator is a \textit{new Transputer-like module} - it will eventually have fast links that interoperate with other Picos running the emulator - but there's no plan to develop timing-compatible links for attachment to a real T800, say.\footnote{Never say never - it could be done, with appropriate timing and voltage level shifting - it's just not a goal of mine yet.} The signalling protocol used by the Pi Pico GPIO links is the same as that used on real Transputers.
 
-The Parachute emulator provides several different link implementations - not just bidirectional serial over GPIO pins. To interface the Pico-based emulator to a host, link zero is exposed as a USB CDC interface, so you can connect the Pico via USB cable, and run host software that communicates via a serial port. In addition to the emulator for Pico, there is also a separate \textit{link adapter} which has one link over USB CDC serial, and one link over the bidirectional serial GPIO pins.\footnote{Traditional Transputers could be interfaced using a C012 link adapter chip. The USB adapter is the modern equivalent.} Parachute modernises the link subsystem, to make it trivial to connect to a host. In the desktop installation, the link between the emulator and IServer (see next section) is made using a FIFO or Named Pipe. This could be enhanced to be a TCP socket, extending the reach of the system to the Internet.
+The Parachute emulator provides several different link implementations - not just bidirectional serial over GPIO pins. To interface the Pico-based emulator to a host, link zero is exposed as a USB CDC interface, so you can connect the Pico via USB cable, and run host software that communicates via a serial port. In addition to the emulator for Pico, there is also a separate \textit{link adapter} which has one link over USB CDC serial, and one link over the bidirectional serial GPIO pins.\footnote{Traditional Transputers could be interfaced using a C012 link adapter chip. The USB adapter is the modern equivalent.} Parachute modernises the link subsystem, to make it trivial to connect to a host. In the desktop installation, the link between the emulator and IServer (see next section) is made using a FIFO or Named Pipe\footnote{Windows Named Pipe support is unfinished in 0.0.2}. This could be enhanced to be a TCP socket, extending the reach of the system to the Internet.
 
 % accuracy
 \subsection{Timing}
@@ -375,7 +378,7 @@ This model is based on the \index{CSP} \textit{CSP} (Communicating Sequential Pr
 
 % languages
 \subsection{Languages}
-The Transputer was originally programmed in \texttt{occam} \index{occam} - a language designed to directly support concurrent and multi-processor programming.\footnote{Parachute does not yet include \texttt{occam}, but I intend to add it. For now, we have assembler, Small-C and eForth.}
+The Transputer was originally programmed in \texttt{occam} \index{occam} - a language designed to directly support concurrent and multi-processor programming.\footnote{Parachute does not yet include \texttt{occam}, but I intend to add it. For now, we have assembler, K\&R C and eForth.}
 
 % risc-y
 \subsection{Instruction set}
@@ -393,6 +396,7 @@ With an appreciation of some of the differences between the Transputer and tradi
 
 % each chapter opens with a brief paragraph stating its scope and purpose, and closes with a summary and forward pointer.
 
+(to be written...)
 
 
 
@@ -446,9 +450,9 @@ Releases of parachute may be found in the \smallcaps{releases} area of the \smal
 \label{tutorial-introduction}
 \subsection{Hello World, prebuilt}
 \subsection{Assembling Hello World}
-\subsection{Building Small-C Hello World}
+\subsection{Building K\&R C Hello World}
 \subsection{eForth}
-\subsection{The Mandlebrot Set}
+%\subsection{The Mandlebrot Set}
 
 
 
@@ -473,14 +477,8 @@ Releases of parachute may be found in the \smallcaps{releases} area of the \smal
 
 \section{Languages}
 \subsection{Macro Assembler}
-\subsection{Small-C Compiler}
-
-Rough notes to be added into something better. later:
-
-Always parenthesise &, |, ^ against any comparison operator, (a & b) == c rather than a & b == c — since Small-C won't warn you and its precedence table matches standard C (== binds tighter than &)
-
-
-\subsection{Small-C Assembler}
+\subsection{K\&R Compiler}
+\subsection{K\&R Assembler}
 \subsection{eForth}
 
 
