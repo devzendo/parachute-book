@@ -6,7 +6,7 @@
 
     <groupId>org.devzendo</groupId>
     <artifactId>parachute-book</artifactId>
-    <version>0.0.2-SNAPSHOT</version>
+    <version>0.0.2</version>
     <packaging>pom</packaging>
     <name>The Parachute Book</name>
     <description>Documentation for the Parachute 32-bit Inmos T414/T800/T801/T805 Transputer emulator system.
